@@ -1,0 +1,127 @@
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem;
+    h3 {
+        margin-top: 2rem;
+    }
+}
+
+.error {
+    color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem;
+    border: 1px solid red;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background-color: #ffe5e5;
+}
+
+.detail-container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.news-detail {
+  border: 1px solid black;
+  mat-card-header {
+    margin: 1rem 0;
+
+    mat-card-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    mat-card-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  }
+
+  .short {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 1rem 0;
+  }
+
+  .field {
+    margin: 1rem 0;
+
+    .label {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+  }
+
+  .attachments {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    a {
+      text-decoration: none;
+      color: #1976d2;
+      display: flex;
+      align-items: center;
+
+      mat-icon {
+        font-size: 18px;
+        margin-right: 0.25rem;
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+  }
+
+  mat-card-actions {
+    margin-top: 1rem;
+  }
+}
+
+.content {
+  margin: 1.5rem 0;
+  line-height: 1.6;
+  font-size: 1rem;
+  color: #444;
+
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  pre, code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-x: auto;
+    display: block;
+    background: #f5f5f5;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}

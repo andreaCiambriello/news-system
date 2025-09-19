@@ -1,0 +1,70 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem auto;
+    flex-direction: column;
+    max-width: 1200px;
+    width: 80%;
+    border: 1px solid black;
+    background-color: #f4f4f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+header {
+    width: 80%;
+    text-align: center;
+    margin-top: 1rem;
+}
+.example-full-width {
+    margin: 1rem 0;
+    width: 80%;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 70%;
+}
+
+.loading {
+    margin: 2rem;
+    h3 {
+        margin-top: 2rem;
+    }
+}
+
+.error {
+    color: red;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem;
+    border: 1px solid red;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background-color: #ffe5e5;
+}
+
+.empty {
+    margin: 2rem;
+}
+
+.news-card {
+    width: 100%;
+    cursor: pointer;
+}
+
+.news-list {
+    width: 100%;
+    cursor: pointer;
+    .mat-list-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

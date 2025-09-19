@@ -1,0 +1,54 @@
+<div class="container">
+  <header>
+    <h1>Notizie</h1>
+    <mat-form-field class="example-full-width">
+      <mat-label>Cerca notizie...</mat-label>
+      <input type="text" matInput [(ngModel)]="query" (ngModelChange)="page.set(1)" />
+    </mat-form-field>
+  </header>
+
+  <div class="main-content">
+    @if (loading()) {
+      <div class="loading">
+        <mat-spinner></mat-spinner>
+        <h3>Caricamento...</h3>
+      </div>
+    } @else if (error()) {
+      <div class="error">
+        <mat-icon aria-hidden="false" aria-label="Error icon" fontIcon="error"></mat-icon>
+        <h3>{{ error() }}</h3>
+      </div>
+    } @else {
+      @for (item of paged(); track item.id) {
+        <mat-list class="news-list">
+          <mat-list-item (click)="goToNews(item.id)">
+            <div style="display: flex; align-items: center; gap: 1rem; width: 100%">
+              <button style="cursor: pointer" mat-icon-button
+                (click)="toggleFav(item.id, $event)">
+                <mat-icon
+                [ngStyle]="{ color: favoritesService.isFav(item.id) ? 'blue' : 'black' }">bookmark</mat-icon>
+              </button>
+              <div>
+                <div matListItemTitle>{{ item.title }}</div>
+                <div matListItemLine>{{ item.creationDate | date:'d/M/yyyy' }}</div>
+              </div>
+            </div>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+        </mat-list>
+      } @empty {
+        <div class="empty">
+          <h3>Nessuna notizia disponibile!</h3>
+        </div>
+      }
+    }
+  </div>
+  @if (filtered().length > pageSize) {
+    <mat-paginator
+      [length]="filtered().length"
+      [pageSize]="pageSize"
+      aria-label="Select page"
+      (page)="setPage($event.pageIndex + 1)">
+    </mat-paginator>
+  }
+</div>

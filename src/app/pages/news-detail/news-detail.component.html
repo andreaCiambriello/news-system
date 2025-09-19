@@ -1,0 +1,221 @@
+<div class="detail-container">
+  @if (item$ | async; as item) {
+    <mat-card class="news-detail">
+
+      <!-- Immagine principale -->
+       @if (item.mainImageAttachment) {
+        <img mat-card-image
+           [src]="item.mainImageAttachment.url"
+           [alt]="item.mainImageAttachment.caption">
+       }
+      <mat-card-header>
+        <mat-card-title style="word-break: break-all;">{{ item.title }}</mat-card-title>
+        <mat-card-subtitle>Data Pubblicazione: {{ item.creationDate | date:'d/M/yyyy' }}</mat-card-subtitle>
+        <mat-card-subtitle>Data Fine: {{ item.endDate | date:'d/M/yyyy' }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="short">{{ item.shortDescription || 'Nessuna descrizione' }}</p>
+        <p class="short">{{ item.newsType || 'Nessuna news type' }}</p>
+        <p class="short">{{ item.highlighted ? 'Evidenziato' : 'Non evidenziato' }}</p>
+        <p class="short">Likes: {{ item.likes || 0 }}</p>
+        <p class="short">Liked: {{ item.liked || false }}</p>
+        <p class="short">Progressive Number: {{ item.progressiveNumber || 'Nessun numero progressivo' }}</p>
+        <p class="short">ID: {{ item.id || 'Nessun ID' }}</p>
+        <p class="short">Fonte: {{ item.source || 'Nessuna fonte associata.' }}</p>
+        <mat-divider></mat-divider>
+
+        <!-- Contenuto -->
+        <div class="content" [innerHTML]="item.content"></div>
+        <!-- Tags -->
+        @if (item.tags?.length) {
+            <section class="field">
+                <p class="label">Tags:</p>
+                <mat-chip-set>
+                    @for (tag of item.tags; track tag.id) {
+                        <mat-chip>{{ tag.name }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessun tag associato.</p>
+        }
+
+        <!-- Attachments -->
+        @if (item.attachments?.length) {
+            <section class="field">
+                <p class="label">Allegati:</p>
+                <div class="attachments">
+                    @for (doc of item.attachments; track doc.id) {
+                        <a [href]="doc.url" target="_blank">
+                            <mat-icon>attach_file</mat-icon> {{ doc.caption }}
+                        </a>
+                    }
+                </div>
+            </section>
+        } @else {
+            <p>Nessun allegato associato.</p>
+        }
+
+        <!-- Images -->
+        @if (item.imagesAttachments?.length) {
+            <section class="gallery">
+                @for (img of item.imagesAttachments; track img.id) {
+                    <img [src]="img.url" [alt]="img.caption">
+                }
+            </section>
+        } @else {
+            <p>Nessuna immagine associata.</p>
+        }
+
+        <!-- Video -->
+        @if (item.videosAttachments?.length) {
+            <section class="video">
+                @for (video of item.videosAttachments; track video.id) {
+                <video controls>
+                    <source [src]="video.url" type="video/mp4">
+                </video>
+                }
+            </section>
+        } @else {
+            <p>Nessuna video associato.</p>
+        }
+
+        <!-- Argument Types -->
+        @if (item.argumentTypes?.length) {
+            <section class="field">
+                <p class="label">Argomenti:</p>
+                <mat-chip-set>
+                    @for (argType of item.argumentTypes; track argType) {
+                        <mat-chip>{{ argType }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessun argomento associato.</p>
+        }
+
+        <!-- Places -->
+        @if (item.places?.length) {
+            <section class="field">
+                <p class="label">Luoghi:</p>
+                @for (place of item.places; track place.id) {
+                    <div class="place">
+                        <h4>{{ place.name || 'Nessun nome' }}</h4>
+                        <p>{{ place.address || 'Nessun indirizzo' }}</p>
+                        <p>Latitudine: {{ place.latitude || 'Nessuna latitudine' }}</p>
+                        <p>Longitudine: {{ place.longitude || 'Nessuna longitudine' }}</p>
+                        @if (place.mainImageAttachment) {
+                            <img [src]="place.mainImageAttachment.url"
+                                [alt]="place.mainImageAttachment.caption"
+                                style="width: 200px;">
+                        }
+                        <p>Likes: {{ place.likes || 0 }}</p>
+                        <p>Liked: {{ place.liked || false }}</p>
+                        <p>{{ place.highlighted ? 'Evidenziato' : 'Non Evidenziato' }}</p>
+                        @if (place.tags?.length) {
+                            <mat-chip-set>
+                                @for (tag of place.tags; track tag.id) {
+                                    <mat-chip>{{ tag.name }}</mat-chip>
+                                }
+                            </mat-chip-set>
+                        } @else {
+                            <p>Nessun tag associato.</p>
+                        }
+                        @if (place.placeTypes?.length) {
+                            <mat-chip-set>
+                                @for (placeType of place.placeTypes; track placeType) {
+                                    <mat-chip>{{ placeType }}</mat-chip>
+                                }
+                            </mat-chip-set>
+                        } @else {
+                            <p>Nessun placeType associato.</p>
+                        }
+                        <p>ID: {{ place.id || 'Nessun ID' }}</p>
+                    </div>
+                } @empty {
+                    <p>Nessun luogo associato.</p>
+                }
+            </section>
+        } @else {
+            <p>Nessun luogo associato.</p>
+        }
+        <!-- Public People -->
+        @if (item.publicPeopleIds?.length) {
+            <section class="field">
+                <p class="label">Persone Pubbliche:</p>
+                <mat-chip-set>
+                    @for (publicPeopleId of item.publicPeopleIds; track publicPeopleId) {
+                        <mat-chip>{{ publicPeopleId }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessuna persona pubblica associata.</p>
+        }
+        <!-- Organization Units -->
+        @if (item.organizationUnitsIds?.length) {
+            <section class="field">
+                <p class="label">Unità Organizzative:</p>
+                <mat-chip-set>
+                    @for (organizationUnitsId of item.organizationUnitsIds; track organizationUnitsId) {
+                        <mat-chip>{{ organizationUnitsId }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessuna unità organizzativa associata.</p>
+        }
+        <!-- Public Documents -->
+        @if (item.publicDocumentsIds?.length) {
+            <section class="field">
+                <p class="label">Documenti Pubblici:</p>
+                <mat-chip-set>
+                    @for (publicDocumentsId of item.publicDocumentsIds; track publicDocumentsId) {
+                        <mat-chip>{{ publicDocumentsId }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessun documento pubblico associato.</p>
+        }
+        <!-- Datasets -->
+        @if (item.datasetsIds?.length) {
+            <section class="field">           
+                <p class="label">Datasets:</p>
+                <mat-chip-set>
+                    @for (datasetsId of item.datasetsIds; track datasetsId) {
+                        <mat-chip>{{ datasetsId }}</mat-chip>
+                    }
+                </mat-chip-set>
+            </section>
+        } @else {
+            <p>Nessun dataset associato.</p>
+        }
+
+      </mat-card-content>
+
+      <!-- Azioni -->
+      <mat-card-actions align="end">
+        <button style="cursor: pointer; margin-right: 1rem" mat-icon-button
+        (click)="favoritesService.toggle(item.id); $event.stopPropagation()">
+            <mat-icon
+            [ngStyle]="{ color: favoritesService.isFav(item.id) ? 'blue' : 'black' }">bookmark</mat-icon>
+        </button>
+        <button style="cursor: pointer; margin-right: 1rem" mat-icon-button (click)="share(item)">
+            <mat-icon >share</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  } @else if (loading()) {
+    <div class="loading">
+      <mat-spinner></mat-spinner>
+      <h3>Caricamento...</h3>
+    </div>
+  } @else if (error()) {
+    <div class="error">
+      <mat-icon fontIcon="error"></mat-icon>
+      <h3>{{ error() }}</h3>
+    </div>
+  }
+</div>
